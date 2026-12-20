@@ -706,15 +706,17 @@ export class GameScene {
     if (this.steeringWheel) {
       this.cockpitGroup.remove(this.steeringWheel);
     }
+    const style = theme.wheelStyle || 'flat';
+    const isShortWheel = style === 'yoke' || style === 'f1';
     this.steeringWheel = new THREE.Group();
-    this.steeringWheel.position.set(0, 0.96, -0.20);
+    this.steeringWheel.position.set(0, isShortWheel ? 1.02 : 0.96, -0.20);
     this.steeringWheel.rotation.x = -0.24;
-    this.steeringWheel.scale.set(1.05, 1.05, 1.05);
+    const s = isShortWheel ? 1.25 : 1.05;
+    this.steeringWheel.scale.set(s, s, s);
 
     const wheelMat = new THREE.MeshLambertMaterial({ color: theme.wheelColor });
     const gripMat = new THREE.MeshBasicMaterial({ color: theme.gripColor });
     const hubMat = new THREE.MeshBasicMaterial({ color: theme.hubColor });
-    const style = theme.wheelStyle || 'flat';
 
     if (style === 'yoke') {
       // 科技半幅 Yoke 方向盤（無上緣）
